@@ -31,10 +31,25 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
 .env*.local
+.env.*
 
 # typescript
 *.tsbuildinfo
+
+# Convex generated files
+convex/_generated/
+
+# Editor
+.vscode/
+
+# AI tooling
+.claude/
+.agents/
+
+# Logs
+*.log
 
 app-example
 

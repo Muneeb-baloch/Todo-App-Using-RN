@@ -1,50 +1,96 @@
-# Welcome to your Expo app 👋
+# Todo App — React Native + Convex
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A real-time todo app built with **React Native (Expo)** and **Convex** as the backend. Todos sync live across devices with no extra setup.
 
-## Get started
+---
 
-1. Install dependencies
+## Screenshots
 
-   ```bash
-   npm install
-   ```
+| Home | Settings (Dark) | Settings (Light) |
+|------|-----------------|------------------|
+| ![Home Screen](assets/images/ScreenShots/HomeScreen.jfif) | ![Settings Dark](assets/images/ScreenShots/SettingBlack.jfif) | ![Settings Light](assets/images/ScreenShots/SettingWhite.jfif) |
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## Features
 
-In the output, you'll find options to open the app in a
+- Add, edit, complete, and delete todos
+- Real-time sync powered by Convex
+- Dark mode toggle
+- Progress stats (total / completed / active)
+- Danger zone — clear all todos at once
+- Clean gradient UI with smooth interactions
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Tech Stack
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- [React Native](https://reactnative.dev/) + [Expo](https://expo.dev/)
+- [Expo Router](https://expo.github.io/router/) — file-based navigation
+- [Convex](https://convex.dev/) — real-time backend & database
+- [expo-linear-gradient](https://docs.expo.dev/versions/latest/sdk/linear-gradient/) — UI styling
 
-## Get a fresh project
+## Getting Started
 
-When you're ready, run:
+### Prerequisites
+
+- Node.js 18+
+- Expo CLI (`npm install -g expo-cli`)
+- A [Convex](https://convex.dev/) account
+
+### Installation
 
 ```bash
-npm run reset-project
+# Clone the repo
+git clone https://github.com/Muneeb-baloch/Todo-App-Using-RN.git
+cd Todo-App-Using-RN
+
+# Install dependencies
+npm install
+
+# Set up Convex
+npx convex dev
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Create a `.env.local` file in the root with your Convex URL:
 
-## Learn more
+```env
+EXPO_PUBLIC_CONVEX_URL=https://<your-deployment>.convex.cloud
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+### Run the app
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+# Start Expo dev server
+npm start
 
-## Join the community
+# iOS
+npm run ios
 
-Join our community of developers creating universal apps.
+# Android
+npm run android
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Project Structure
+
+```
+app/
+  (tabs)/
+    index.tsx       # Main todo list screen
+    settings.tsx    # Settings screen
+  hooks/
+    useTheme.ts     # Dark/light mode context
+  _layout.tsx       # Root layout with Convex + Theme providers
+components/
+  ToDoInput.tsx     # Add todo input
+  Header.tsx        # App header
+  ProgressStats.tsx # Stats cards
+  Prefrences.tsx    # Dark mode, notifications, auto-sync toggles
+  DangerZone.tsx    # Clear all todos
+  EmptyState.tsx    # Empty list UI
+convex/
+  schema.ts         # Database schema
+  todos.ts          # Queries & mutations
+```
+
+## License
+
+MIT
